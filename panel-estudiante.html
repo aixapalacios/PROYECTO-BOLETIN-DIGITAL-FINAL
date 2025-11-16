@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>👨🏻‍🎓Panel Estudiantes</title>
+  <link rel="stylesheet" href="style-panel-estudiante.css">
+</head>
+<header>
+    <img src="logo.png" alt="Logo EduTech" class="logo">
+    <h1>Colegio Dr.Ernesto Guevara</h1>
+  </header>
+<body class="fondo">
+
+  <div class="contenedor-estudiante">
+    <h1>👨🏻‍🎓Panel de Estudiantes</h1>
+    <h2 id="nombreEstudiante"></h2>
+
+    <div class="botones-estudiante">
+      <button class="btn-estudiante" onclick="window.location.href='buscarr-alumnoo.html'">📝 Ver mi Boletin</button>
+      <button class="btn-estudiante" onclick="cerrarSesion()">🔒 Cerrar Sesión</button>
+    </div>
+  </div>
+
+ <footer>
+    <a href="https://maps.app.goo.gl/GvUEbvUuYdZVJcZe9"
+       target="_blank">
+      <img src="mapa.png" alt="Ver ubicación en Google Maps" class="mapa">
+    </a>
+     <p class="separador">|</p>
+    <p class="empresa">Soluciones EduTech © 2025</p>
+  </footer>
+
+  <script>
+    function cerrarSesion() {
+      window.location.href = "index.html";
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,20 @@
+/* copia/pega en tu css o crea facebook.css */
+.facebook-float {
+  position: fixed;
+  right: 25px;
+  bottom: 25px;
+  width: 60px;
+  height: 60px;
+  background-color: #1877F2; /* azul Facebook */
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+}
+.facebook-float img {
+  width: 35px;
+  height: 35px;
+}
+.facebook-float:hover { transform: scale(1.05); }

@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Solicitudes Pendientes</title>
+  <link rel="stylesheet" href="style-pendientes.css">
+</head>
+<header>
+    <img src="logo.png" alt="Logo EduTech" class="logo">
+    <h1>Colegio Dr.Ernesto Guevara</h1>
+  </header>
+
+<body>
+
+<h2>Solicitudes Pendientes</h2>
+
+<table border="1">
+  <thead>
+    <tr>
+      <th>Nombre</th>
+      <th>Correo</th>
+      <th>Curso</th>
+      <th>Rol</th>
+      <th>Acción</th>
+    </tr>
+  </thead>
+  <tbody id="tablaPendientes"></tbody>
+</table>
+  </div>
+  <footer>
+    <a href="https://maps.app.goo.gl/GvUEbvUuYdZVJcZe9" target="_blank">
+      <img src="mapa.png" alt="Mapa" class="mapa">
+    </a>
+    <span class="empresa">| Soluciones EduTech © 2025</span>
+  </footer>
+
+<script>
+async function cargarPendientes() {
+  try {
+    const res = await fetch("http://localhost:3001/api/admin/pendientes");
+    if (!res.ok) throw new Error("Error al obtener pendientes");
+
+    const data = await res.json();
+    const tabla = document.getElementById("tablaPendientes");
+    tabla.innerHTML = "";
+
+    if (data.length === 0) {
+      tabla.innerHTML = `<tr><td colspan="5">No hay solicitudes pendientes ✅</td></tr>`;
+      return;
+    }
+
+    data.forEach(u => {
+      tabla.innerHTML += `
+        <tr>
+          <td>${u.nombre}</td>
+          <td>${u.correo ?? "—"}</td>
+          <td>${u.curso ?? "—"}</td>
+          <td>${u.rol === 'estudiante' ? 'Estudiante' : 'Profesor'}</td>
+          <td>
+            <button onclick="aprobar(${u.id_usuario})">
+              ✅ Aprobar
+            </button>
+          </td>
+        </tr>
+      `;
+    });
+  } catch (error) {
+    console.error("Error cargando pendientes:", error);
+  }
+}
+
+async function aprobar(id) {
+  try {
+    const res = await fetch(`http://localhost:3001/api/admin/aprobar/${id}`, {
+      method: "PUT"
+    });
+
+    if (!res.ok) {
+      alert("❌ Error al aprobar usuario");
+      return;
+    }
+
+    alert("✅ Usuario aprobado correctamente");
+    cargarPendientes();
+  } catch (err) {
+    console.error(err);
+    alert("Error de conexión con el servidor");
+  }
+}
+
+cargarPendientes();
+</script>
+
+</body>
+</html>

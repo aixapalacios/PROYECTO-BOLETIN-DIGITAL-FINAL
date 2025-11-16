@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>👨🏻‍🎓Estudiante - Iniciar Sesión</title>
+  <link rel="stylesheet" href="style-login-estudiante.css">
+</head>
+<header>
+    <img src="logo.png" alt="Logo EduTech" class="logo">
+    <h1>Colegio Dr.Ernesto Guevara</h1>
+  </header>
+
+<body>
+
+  <div class="container-login">
+    <h2>👨🏻‍🎓Estudiante - Iniciar Sesión</h2>
+    
+  <form id="formLoginEstudiante" class="form-login">
+  <input type="email" id="correo" placeholder="Correo" required>
+  <input type="password" id="contrasena" placeholder="Contraseña" required>
+  <button type="submit">Iniciar sesión</button>
+ </form>
+  </div>
+  <footer>
+    <a href="https://maps.app.goo.gl/GvUEbvUuYdZVJcZe9" target="_blank">
+      <img src="mapa.png" alt="Mapa" class="mapa">
+    </a>
+    <span class="empresa">| Soluciones EduTech © 2025</span>
+  </footer>
+<script>
+document.getElementById("formLoginEstudiante").addEventListener("submit", async (e) => {
+  e.preventDefault();
+
+  const datos = {
+    correo: document.getElementById("correo").value,
+    contrasena: document.getElementById("contrasena").value
+  };
+
+  const res = await fetch("/api/auth/login", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(datos)
+  });
+
+  const data = await res.json();
+
+  if (!res.ok) return alert(data.message);
+
+  // Guardar en navegador
+  localStorage.setItem("nombre_estudiante", data.usuario.nombre);
+  localStorage.setItem("curso_estudiante", data.usuario.curso);
+
+  window.location.href = data.redirigirA;
+});
+</script>
+</body>
+</html>
+

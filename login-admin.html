@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>👨‍💼Administrador - Iniciar Sesión</title>
+  <link rel="stylesheet" href="style-login-admin.css">
+</head>
+<header>
+    <img src="logo.png" alt="Logo EduTech" class="logo">
+    <h1>Colegio Dr.Ernesto Guevara</h1>
+  </header>
+<body>
+  <div class="container-login">
+    <h2>👨‍💼Administrador - Iniciar Sesión</h2>
+    
+    <form id="formAdminLogin" class="form-login">
+      <input type="email" placeholder="Correo" required>
+      <input type="password" placeholder="Contraseña" required>
+      <button type="submit">Iniciar sesión</button>
+    </form>
+  </div>
+  <footer>
+    <a href="https://maps.app.goo.gl/GvUEbvUuYdZVJcZe9" target="_blank">
+      <img src="mapa.png" alt="Mapa" class="mapa">
+    </a>
+    <span class="empresa">| Soluciones EduTech © 2025</span>
+  </footer>
+  <script>
+document.getElementById("formAdminLogin").addEventListener("submit", async (e) => {
+  e.preventDefault();
+
+  const correo = document.querySelector("input[type='email']").value;
+  const contrasena = document.querySelector("input[type='password']").value;
+
+  const data = { correo, contrasena, rol: "administrador" };
+
+  try {
+    const res = await fetch("http://localhost:3001/api/auth/login", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(data)
+    });
+
+    const result = await res.json();
+
+    if (res.ok && result.acceso) {
+      window.location.href = result.redirigirA;
+    } else {
+      alert(result.message || "Usuario o contraseña incorrectos");
+    }
+
+  } catch (error) {
+    alert("Error de conexión con el servidor");
+  }
+});
+</script>
+</body>
+</html>

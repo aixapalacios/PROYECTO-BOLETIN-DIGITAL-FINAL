@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Modificar Usuario</title>
+  <link rel="stylesheet" href="style-modificar-usuarios.css">
+</head>
+<header>
+    <img src="logo.png" alt="Logo EduTech" class="logo">
+    <h1>Colegio Dr.Ernesto Guevara</h1>
+  </header>
+<body>
+  <div class="contenedor">
+    <h1>Modificar Usuario</h1>
+
+    <form id="formModificarUsuario">
+      <label>Seleccionar usuario existente:</label>
+      <select id="listaUsuarios" required>
+        <option value="" disabled selected>Seleccionar usuario...</option>
+      </select>
+      <label>ID del usuario seleccionado:</label>
+      <input type="number" id="id_usuario" readonly>
+
+      <label>Nuevo Nombre:</label>
+      <input type="text" id="nombre">
+
+      <label>Nuevo Correo:</label>
+      <input type="email" id="correo">
+
+      <label>Nueva Contraseña:</label>
+      <input type="password" id="contrasena">
+
+      <label>Nuevo Rol:</label>
+      <select id="rol">
+        <option value="">(Sin cambios)</option>
+        <option value="estudiante">Estudiante</option>
+        <option value="alumnado">Departamento de Alumnado</option>
+        <option value="admin">Administrador</option>
+      </select>
+
+      <button type="submit" class="btn-rojo">Guardar Cambios</button>
+    </form>
+
+    <button onclick="window.location.href='gestionar-usuarios.html'" class="btn-rojo">Volver Atrás</button>
+  </div>
+
+  <footer>
+    <a href="https://maps.app.goo.gl/GvUEbvUuYdZVJcZe9" target="_blank">
+      <img src="mapa.png" alt="Mapa" class="mapa">
+    </a>
+    <p class="separador">|</p>
+    <p class="empresa">Soluciones EduTech © 2025</p>
+  </footer>
+
+  <script src="modificar-usuarios.js"></script>
+</body>
+</html>

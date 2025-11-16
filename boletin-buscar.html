@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>👤 Buscar Boletín | Soluciones EduTech</title>
+  <link rel="stylesheet" href="style-boletin-buscar.css">
+</head>
+<header>
+    <img src="logo.png" alt="Logo EduTech" class="logo">
+    <h1>Colegio Dr.Ernesto Guevara</h1>
+  </header>
+<body>
+  <div class="contenedor">
+    <h2>🔎 Buscar boletín del alumno</h2>
+    <p>Por favor, ingrese el nombre completo del alumno:</p>
+
+    <form id="formBuscarAlumno">
+      <input type="text" id="nombreAlumno" placeholder="Ejemplo: Sofía Manfrini" required>
+      <button type="submit" class="btn-rojo">📝 Ver boletín</button>
+    </form>
+  </div>
+
+  <footer>
+    <a href="https://maps.app.goo.gl/GvUEbvUuYdZVJcZe9" target="_blank">
+      <img src="mapa.png" alt="Ver ubicación" class="mapa">
+    </a>
+    <p class="separador">|</p>
+    <p class="empresa">Soluciones EduTech © 2025</p>
+  </footer>
+
+  <script>
+    document.getElementById("formBuscarAlumno").addEventListener("submit", function(e) {
+      e.preventDefault();
+      const nombre = document.getElementById("nombreAlumno").value.trim();
+      if (nombre) {
+        localStorage.setItem("nombreAlumno", nombre);
+        window.location.href = "boletin-alumno.html";
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>👨🏻‍🎓Alumnado - Registro</title>
+  <link rel="stylesheet" href="style-registro.css">
+</head>
+<header>
+    <img src="logo.png" alt="Logo EduTech" class="logo">
+    <h1>Colegio Dr.Ernesto Guevara</h1>
+  </header>
+
+<body>
+
+  <div class="contenedor">
+    <h2>👨🏻‍🎓Alumnado - Registro</h2>
+    
+    <form id="formRegistro" class="form-login">
+      <input type="text" id="nombre" placeholder="Nombre completo" required>
+      <input type="text" id="dni" placeholder="DNI" required>
+       <input type="email" id="correo" placeholder="Correo" required>
+       <input type="password" id="contrasena" placeholder="Contraseña" required>
+  <button type="submit">Registrarse</button>
+</form>
+  </div>
+  <footer>
+    <a href="https://maps.app.goo.gl/GvUEbvUuYdZVJcZe9" target="_blank">
+      <img src="mapa.png" alt="Mapa" class="mapa">
+    </a>
+    <span class="empresa">| Soluciones EduTech © 2025</span>
+  </footer>
+<script>
+document.getElementById("formRegistro").addEventListener("submit", async (e) => {
+  e.preventDefault();
+
+  const datos = {
+    nombre: document.getElementById("nombre").value,
+    dni: document.getElementById("dni").value,
+    correo: document.getElementById("correo").value,
+    contrasena: document.getElementById("contrasena").value,
+  };
+
+  const res = await fetch("/api/auth/registro-alumnado", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(datos)
+  });
+
+  const data = await res.json();
+  alert(data.message);
+});
+</script>

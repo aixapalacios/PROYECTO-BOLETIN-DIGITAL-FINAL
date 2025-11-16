@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Cargar Notas | Soluciones EduTech</title>
+  <link rel="stylesheet" href="style-cargar-notas-alumnado.css" />
+</head>
+<header>
+    <img src="logo.png" alt="Logo EduTech" class="logo">
+    <h1>Colegio Dr.Ernesto Guevara</h1>
+  </header>
+<body>
+  <div class="contenedor">
+    <h1>Cargar Notas</h1>
+
+    <form id="formNotas">
+      <label>Nombre y Apellido del alumno:</label>
+      <input type="text" id="nombre_alumno" required>
+
+      <label>Curso:</label>
+      <select id="curso" required>
+        <option value="" disabled selected>Seleccionar curso</option>
+        <option value="1°1">1°1</option>
+        <option value="1°2">1°2</option>
+        <option value="1°3">1°3</option>
+        <option value="2°1">2°1</option>
+        <option value="2°2">2°2</option>
+        <option value="2°3">2°3</option>
+        <option value="3°1">3°1</option>
+        <option value="3°2">3°2</option>
+        <option value="3°3">3°3</option>
+        <option value="4°1">4°1</option>
+        <option value="4°2">4°2</option>
+        <option value="4°3">4°3</option>
+        <option value="5°1">5°1</option>
+        <option value="5°2">5°2</option>
+        <option value="5°3">5°3</option>
+        <option value="6°1">6°1</option>
+        <option value="6°2">6°2</option>
+        <option value="6°3">6°3</option>
+        <option value="7°1">7°1</option>
+        <option value="7°2">7°2</option>
+        <option value="7°3">7°3</option>
+      </select>
+
+      <label>Materia:</label>
+      <input type="text" id="materia" required>
+
+      <h2>1° Cuatrimestre</h2>
+      <label>Nota 1:</label>
+      <input type="number" id="nota1" step="0.01">
+
+      <label>Nota 2:</label>
+      <input type="number" id="nota2" step="0.01">
+
+      <label>Nota Final:</label>
+      <input type="number" id="nota_final" step="0.01">
+
+      <h2>2° Cuatrimestre</h2>
+      <label>Nota 1:</label>
+      <input type="number" id="nota1_cuatr" step="0.01">
+
+      <label>Nota 2:</label>
+      <input type="number" id="nota2_cuatr" step="0.01">
+
+      <label>Nota Final:</label>
+      <input type="number" id="nota_final_cuatr" step="0.01">
+
+      <button type="submit" class="btn-rojo">Guardar Nota</button>
+   </form>
+  </div>
+  <footer>
+    <a href="https://maps.app.goo.gl/GvUEbvUuYdZVJcZe9" target="_blank">
+      <img src="mapa.png" alt="Mapa" class="mapa">
+    </a>
+    <span class="empresa">| Soluciones EduTech © 2025</span>
+  </footer>
+  <script>
+    document.getElementById("formNotas").addEventListener("submit", async (e) => {
+      e.preventDefault();
+
+      const datos = {
+        nombre_alumno: document.getElementById("nombre_alumno").value,
+        curso: document.getElementById("curso").value, // 🔹 Agregado
+        materia: document.getElementById("materia").value,
+        nota1: document.getElementById("nota1").value,
+        nota2: document.getElementById("nota2").value,
+        nota_final: document.getElementById("nota_final").value,
+        nota1_cuatr: document.getElementById("nota1_cuatr").value,
+        nota2_cuatr: document.getElementById("nota2_cuatr").value,
+        nota_final_cuatr: document.getElementById("nota_final_cuatr").value,
+      };
+      try {
+        const res = await fetch("http://localhost:3001/api/notas/cargar-nota", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(datos),
+        });
+
+        const json = await res.json();
+
+        if (res.ok) {
+          // redirige a otra página solo si fue exitoso
+          window.location.href = "nota-cargada.html";
+        } else {
+          alert(json.message || "Error al cargar la nota");
+        }
+      } catch (err) {
+        console.error("Error al enviar datos:", err);
+        alert("Error al conectar con el servidor");
+      }
+    });
+  </script>
+</body>
+</html>

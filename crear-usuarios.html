@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Crear Usuario | Soluciones EduTech</title>
+  <link rel="stylesheet" href="style-crear-usuarios.css">
+</head>
+<header>
+    <img src="logo.png" alt="Logo EduTech" class="logo">
+    <h1>Colegio Dr.Ernesto Guevara</h1>
+  </header>
+<body>
+  <div class="contenedor">
+    <h1>Crear Usuario</h1>
+
+    <form id="formCrearUsuario">
+      <label>Nombre:</label>
+      <input type="text" id="nombre" required>
+
+      <label>Correo:</label>
+      <input type="email" id="correo" required>
+
+      <label>Contraseña:</label>
+      <input type="password" id="contrasena" required>
+
+      <label>Rol:</label>
+      <select id="rol" required>
+         <option value="estudiante">Estudiante</option>
+        <option value="alumnado">Departamento de Alumnado</option>
+        <option value="admin">Administrador</option>
+      </select>
+
+      <button type="submit" class="btn-rojo">Crear Usuario</button>
+    </form>
+
+    <div class="botones">
+      <button onclick="window.location.href='gestionar-usuarios.html'" class="btn-rojo">Volver Atrás</button>
+    </div>
+  </div>
+
+  <footer>
+    <a href="https://maps.app.goo.gl/GvUEbvUuYdZVJcZe9"
+       target="_blank">
+      <img src="mapa.png" alt="Ver ubicación en Google Maps" class="mapa">
+    </a>
+     <p class="separador">|</p>
+    <p class="empresa">Soluciones EduTech © 2025</p>
+  </footer>
+
+  <!-- ✅ Solo este script -->
+  <script src="crear-usuarios.js"></script>
+</body>
+</html>

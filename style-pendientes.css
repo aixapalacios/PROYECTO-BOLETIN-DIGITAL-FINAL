@@ -1,0 +1,130 @@
+body {
+  background-color: #f2f2f2; /* gris bien clarito */
+  font-family: Arial, sans-serif;
+
+  display: flex;
+  flex-direction: column; /* apila los hijos verticalmente */
+  align-items: center;    /* centra horizontalmente la columna */
+  min-height: 100vh;
+  margin: 0;
+  box-sizing: border-box;
+}
+
+
+.tablapendientes {
+  background: white;
+  width: 80%;
+  margin: 60px auto;
+  padding: 30px;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+  text-align: center;
+}
+
+h2 {
+  color: #131212;
+  margin-bottom: 20px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 20px;
+}
+
+th, td {
+  border: 1px solid #ccc;
+  padding: 8px;
+}
+
+th {
+  background-color: #a51e1e;
+  color: white;
+}
+
+button {
+  background-color: #cc1313;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  padding: 10px 20px;
+  margin: 10px;
+  cursor: pointer;
+}
+
+button:hover {
+  background-color: #cc1313;
+}
+
+footer {
+  background: #af3424;
+  color: white;
+  padding: 14px 20px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 15px;
+
+  width: 100%;
+  margin-top: auto;   /* empuja el footer al fondo */
+  box-sizing: border-box;
+  min-height: 64px;
+}
+
+/* Elementos internos del footer */
+footer .mapa {
+  width: 40px;
+  height: 50px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+footer .separador {
+  color: white;
+  font-size: 20px;
+}
+
+footer .empresa {
+  font-size: 14px;
+}
+
+/* 🔹 Cabecera superior */
+header {
+  width: 100%;
+  background-color: #af3424;
+  color: white;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 10px 20px;
+  box-sizing: border-box;
+  position: fixed;      /* Fija arriba de todo */
+  top: 0;
+  left: 0;
+  height: 70px;
+  z-index: 1000;
+}
+
+/* 🔹 Logo del colegio */
+header .logo {
+  width: 90px;
+  height: auto;
+  border-radius: 8px;
+}
+
+/* 🔹 Texto al lado del logo */
+header h1 {
+  font-size: 20px;
+  margin: 0;
+  font-weight: bold;
+  color: #ffffff;
+}
+
+header p {
+  display: none; /* podés quitar esta línea si querés mostrar un subtítulo */
+}
+
+/* 🔹 Ajustar el resto del contenido para no quedar tapado por el header */
+body {
+  padding-top: 90px; /* deja espacio debajo del header fijo */
+}

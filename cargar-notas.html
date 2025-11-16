@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Cargar Notas</title>
+  <link rel="stylesheet" href="style-cargar-notas.css" />
+</head>
+<header>
+    <img src="logo.png" alt="Logo EduTech" class="logo">
+    <h1>Colegio Dr.Ernesto Guevara</h1>
+  </header>
+<body>
+  <div class="contenedor">
+    <h1>Cargar Notas</h1>
+
+    <form id="formNotas">
+      <label>Nombre y Apellido del alumno:</label>
+      <input type="text" id="nombre_alumno" required>
+
+      <label>Curso:</label>
+      <select id="curso" required>
+        <option value="" disabled selected>Seleccionar curso</option>
+        <option value="1°1">1°1</option>
+        <option value="1°2">1°2</option>
+        <option value="1°3">1°3</option>
+        <option value="2°1">2°1</option>
+        <option value="2°2">2°2</option>
+        <option value="2°3">2°3</option>
+        <option value="3°1">3°1</option>
+        <option value="3°2">3°2</option>
+        <option value="3°3">3°3</option>
+        <option value="4°1">4°1</option>
+        <option value="4°2">4°2</option>
+        <option value="4°3">4°3</option>
+        <option value="5°1">5°1</option>
+        <option value="5°2">5°2</option>
+        <option value="5°3">5°3</option>
+        <option value="6°1">6°1</option>
+        <option value="6°2">6°2</option>
+        <option value="6°3">6°3</option>
+        <option value="7°1">7°1</option>
+        <option value="7°2">7°2</option>
+        <option value="7°3">7°3</option>
+      </select>
+
+      <label>Materia:</label>
+      <input type="text" id="materia" required>
+
+      <label>1° Cuatr. - Nota 1:</label>
+      <input type="number" id="nota1" step="0.01">
+
+      <label>1° Cuatr. - Nota 2:</label>
+      <input type="number" id="nota2" step="0.01">
+
+      <label>1° Cuatr. - Nota Final:</label>
+      <input type="number" id="nota_final" step="0.01">
+
+      <label>2° Cuatr. - Nota 1:</label>
+      <input type="number" id="nota1_cuatr" step="0.01">
+
+      <label>2° Cuatr. - Nota 2:</label>
+      <input type="number" id="nota2_cuatr" step="0.01">
+
+      <label>2° Cuatr. - Nota Final:</label>
+      <input type="number" id="nota_final_cuatr" step="0.01">
+
+      <button type="submit" class="btn-rojo">Guardar Nota</button>
+    </form>
+  </div>
+
+  <footer>
+    <a href="https://maps.app.goo.gl/GvUEbvUuYdZVJcZe9" target="_blank">
+      <img src="mapa.png" alt="Ver ubicación" class="mapa">
+    </a>
+    <p class="separador">|</p>
+    <p class="empresa">Soluciones EduTech © 2025</p>
+  </footer>
+
+  <script src="cargar-notas.js"></script>
+</body>
+</html>

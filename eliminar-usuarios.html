@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Eliminar Usuario</title>
+  <link rel="stylesheet" href="style-eliminar-usuarios.css">
+</head>
+<header>
+    <img src="logo.png" alt="Logo EduTech" class="logo">
+    <h1>Colegio Dr.Ernesto Guevara</h1>
+  </header>
+<body>
+  <div class="contenedor">
+    <h1>Eliminar Usuario</h1>
+
+    <form id="formEliminarUsuario">
+      <label>Seleccionar usuario existente:</label>
+      <select id="listaUsuarios" required>
+        <option value="" disabled selected>Seleccionar usuario...</option>
+      </select>
+
+      <label>ID del usuario a eliminar:</label>
+      <input type="number" id="id_usuario" readonly>
+
+      <button type="submit" class="btn-rojo">Eliminar Usuario</button>
+    </form>
+
+    <button onclick="window.location.href='gestionar-usuarios.html'" class="btn-rojo">Volver Atrás</button>
+  </div>
+
+  <footer>
+    <a href="https://maps.app.goo.gl/GvUEbvUuYdZVJcZe9" target="_blank">
+      <img src="mapa.png" alt="Mapa" class="mapa">
+    </a>
+    <p class="separador">|</p>
+    <p class="empresa">Soluciones EduTech © 2025</p>
+  </footer>
+
+  <script src="eliminar-usuarios.js"></script>
+</body>
+</html>
